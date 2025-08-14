@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>flag project</title>
+        <style>
+        div{
+           
+           height:100px;
+           width:500px;
+           
+        }
+        body>div:nth-child(1){
+            background-color: rgb(255,153,51);
+
+        }
+         body>div:nth-child(2){
+           background-color: rgb(255, 255 ,255);
+          position:relative;
+           
+           
+        } 
+           body>div:nth-child(2)::before{
+            content:" ";
+            position: absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+           width:60px;
+           height: 60px;
+           border:5px solid rgb(0, 0,128);
+           border-radius: 50%;
+
+          
+        }
+         #chakra {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 60px;
+      height: 60px;
+      transform: translate(-50%, -50%);
+    }
+          .spoke {
+      position: absolute;
+      width: 2px;
+      height: 30px;
+      background-color: navy;
+      top: 0;
+      left: 50%;
+      transform-origin: bottom center;
+    }
+
+         body>div:nth-child(3){
+           background-color: rgb(19, 136 ,8);
+          
+        } 
+   
+        
+        </style>
+        </head>
+        <body>
+        <div></div>
+        <div>
+            <div id="chakra"></div> 
+        </div>
+        <div></div>
+      
+     <script>
+        const chakra = document.getElementById("chakra");
+
+         
+          for (let i = 0; i < 24; i++) {
+            const spoke = document.createElement("div");
+            spoke.className = "spoke";
+
+            spoke.style.transform = `rotate(${i * 15}deg)`; // 360/24 = 15
+            chakra.appendChild(spoke);
+          }
+        </script>
+        </body>
+        </html>
